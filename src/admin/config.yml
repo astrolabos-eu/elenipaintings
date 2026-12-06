@@ -1,0 +1,80 @@
+# Editor for Eleni's site (Decap CMS). She logs in at /admin with email + password (Netlify Identity).
+backend:
+  name: git-gateway
+  branch: main
+
+site_url: https://www.elenipapanastasioupaintings.com
+display_url: https://www.elenipapanastasioupaintings.com
+media_folder: "src/images/uploads"
+public_folder: "/images/uploads"
+
+collections:
+  - name: works
+    label: "Έργα"
+    label_singular: "Έργο"
+    folder: "src/content/works"
+    extension: json
+    format: json
+    create: true
+    delete: true
+    slug: "{{fields.title_en}}"
+    summary: "{{title_el}} {{title_en}} — {{year}}"
+    sortable_fields: ["year", "title_en", "price"]
+    view_filters:
+      - { label: "Διαθέσιμα", field: sold, pattern: false }
+      - { label: "Πουλημένα", field: sold, pattern: true }
+    fields:
+      - { label: "Φωτογραφία", name: image, widget: image, required: false, hint: "Μία καθαρή φωτογραφία του έργου, ίσια και χωρίς φόντο γύρω." }
+      - { label: "Τίτλος (αγγλικά)", name: title_en, widget: string }
+      - { label: "Τίτλος (ελληνικά)", name: title_el, widget: string, required: false }
+      - label: "Κατηγορία"
+        name: category
+        widget: select
+        options:
+          - { label: "Αφηρημένες φόρμες", value: abstract }
+          - { label: "Λουλούδια & Δέντρα", value: flowers }
+          - { label: "Τοπία", value: landscape }
+      - { label: "Έτος", name: year, widget: number, value_type: int, required: false }
+      - { label: "Τεχνική (αγγλικά)", name: medium_en, widget: string, required: false }
+      - { label: "Τεχνική (ελληνικά)", name: medium_el, widget: string, required: false }
+      - { label: "Διαστάσεις", name: size, widget: string, required: false, hint: "π.χ. 50x70 cm" }
+      - { label: "Τιμή (€)", name: price, widget: number, value_type: int, required: false, hint: "Κενό = «Τιμή κατόπιν επικοινωνίας»" }
+      - { label: "Πουλήθηκε", name: sold, widget: boolean, default: false }
+      - { label: "Απόκρυψη από το site", name: hidden, widget: boolean, default: false }
+      - { label: "Κείμενο (αγγλικά)", name: text_en, widget: text, required: false }
+      - { label: "Κείμενο (ελληνικά)", name: text_el, widget: text, required: false }
+      - { label: "Σύνδεσμος Vendora", name: vendora_url, widget: string, required: false }
+      - { label: "Σειρά (μικρότερο = πιο πάνω)", name: order, widget: number, value_type: int, default: 0, required: false }
+      - { name: width, widget: hidden, required: false }
+      - { name: height, widget: hidden, required: false }
+
+  - name: handmade
+    label: "Χειροποίητα"
+    label_singular: "Χειροποίητο"
+    folder: "src/content/handmade"
+    extension: json
+    format: json
+    create: true
+    delete: true
+    slug: "{{fields.title}}"
+    summary: "{{title}} — {{price}}€"
+    view_filters:
+      - { label: "Βιβλία & σημειωματάρια", field: group, pattern: books }
+      - { label: "Νεσεσέρ ραπτικής", field: group, pattern: cases }
+      - { label: "Ζωγραφισμένες πέτρες", field: group, pattern: stones }
+    fields:
+      - { label: "Φωτογραφία", name: image, widget: image, required: false }
+      - { label: "Τίτλος", name: title, widget: string }
+      - { label: "Περιγραφή (π.χ. Χειροποίητο σημειωματάριο)", name: type, widget: string, required: false }
+      - label: "Είδος"
+        name: group
+        widget: select
+        options:
+          - { label: "Βιβλία & σημειωματάρια", value: books }
+          - { label: "Νεσεσέρ ραπτικής", value: cases }
+          - { label: "Ζωγραφισμένες πέτρες", value: stones }
+      - { label: "Τιμή (€)", name: price, widget: number, value_type: int }
+      - { label: "Σύνδεσμος Vendora", name: vendora_url, widget: string, hint: "Αντιγράψτε τη διεύθυνση της αγγελίας από τη Vendora" }
+      - { label: "Πουλήθηκε", name: sold, widget: boolean, default: false }
+      - { label: "Απόκρυψη από το site", name: hidden, widget: boolean, default: false, required: false }
+      - { label: "Σειρά (μικρότερο = πιο πάνω)", name: order, widget: number, value_type: int, default: 0, required: false }

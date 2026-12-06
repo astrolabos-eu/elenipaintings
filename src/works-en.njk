@@ -1,0 +1,14 @@
+---
+layout: work.njk
+lang: en
+pagination:
+  data: works
+  size: 1
+  alias: work
+permalink: "/en/works/{{ work.slug }}/"
+eleventyComputed:
+  pageTitle: "{{ work.title_en or work.title_el }}"
+  altEl: "/erga/{{ work.slug }}/"
+  altEn: "/en/works/{{ work.slug }}/"
+  ogImage: "{{ work.image }}"
+---

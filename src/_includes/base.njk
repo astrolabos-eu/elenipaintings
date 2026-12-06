@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if pageTitle %}{{ pageTitle }} — {% endif %}{{ site.name }}</title>
+<meta name="description" content="{{ i18n.tagline[lang] }}">
+<link rel="alternate" hreflang="el" href="{{ site.url }}{{ altEl or '/' }}">
+<link rel="alternate" hreflang="en" href="{{ site.url }}{{ altEn or '/en/' }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@200;300;500&family=Commissioner:wght@400;500;600&family=Noto+Serif:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+{% if ogImage %}<meta property="og:image" content="{{ site.url }}{{ ogImage }}">{% endif %}
+</head>
+<body>
+{% set home = '/' if lang == 'el' else '/en/' %}
+<header class="topbar">
+  <nav class="nav" aria-label="{{ 'Κύριο μενού' if lang == 'el' else 'Main menu' }}">
+    <a href="{{ home }}#erga">{{ i18n.works[lang] }}</a>
+    <a href="{{ home }}#handmade">{{ i18n.handmade[lang] }}</a>
+    <a href="{{ home }}#about">{{ i18n.about[lang] }}</a>
+    <a href="{{ home }}#contact">{{ i18n.contact[lang] }}</a>
+    <span class="langs">
+      <a href="{{ altEl or '/' }}" {% if lang == 'el' %}aria-current="true"{% endif %} lang="el">EL</a>
+      <a href="{{ altEn or '/en/' }}" {% if lang == 'en' %}aria-current="true"{% endif %} lang="en">EN</a>
+    </span>
+  </nav>
+</header>
+{{ content | safe }}
+<footer class="footer">
+  <span>© 2026 {{ site.name }}</span>
+  <a href="{{ site.instagram }}">Instagram</a>
+  <a href="{{ site.vendora }}">Vendora</a>
+  <span class="credit">{{ 'Ιστοσελίδα:' if lang == 'el' else 'Website:' }} <a href="{{ site.creditUrl }}">{{ site.credit }}</a></span>
+</footer>
+<script src="/js/site.js" defer></script>
+</body>
+</html>

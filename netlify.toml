@@ -1,0 +1,17 @@
+[build]
+  command = "npx @11ty/eleventy"
+  publish = "_site"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Old WordPress product addresses -> home page (exact per-work redirects can be added later)
+[[redirects]]
+  from = "/product/*"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/product-category/*"
+  to = "/"
+  status = 301

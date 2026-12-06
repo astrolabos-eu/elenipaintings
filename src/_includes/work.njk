@@ -1,0 +1,39 @@
+---
+layout: base.njk
+---
+{% set w = work %}
+{% set idx = pagination.pageNumber %}
+{% set prevW = works[idx - 1] if idx > 0 else null %}
+{% set nextW = works[idx + 1] if idx + 1 < works.length else null %}
+{% set home = '/' if lang == 'el' else '/en/' %}
+<main class="work-page">
+  <a class="back" href="{{ home }}#erga">{{ i18n.backHome[lang] }}</a>
+  <figure class="work-big">
+    {% if w.image %}
+    <img src="{{ w.image }}" alt="{{ w | title(lang) }}" {% if w.width %}width="{{ w.width }}" height="{{ w.height }}"{% endif %}>
+    {% else %}<span class="no-photo">{{ i18n.photoSoon[lang] }}</span>{% endif %}
+  </figure>
+  <div class="work-info wide">
+    <p class="kicker">{{ i18n[w.category][lang] }}</p>
+    <h1 class="work-title big">{{ w | title(lang) }}</h1>
+    {% set sub = w | subtitle(lang) %}{% if sub %}<p class="work-sub">{{ sub }}</p>{% endif %}
+    <dl class="facts">
+      <div><dt>{{ i18n.medium[lang] }}</dt><dd>{{ w | medium(lang) or '—' }}</dd></div>
+      <div><dt>{{ i18n.size[lang] }}</dt><dd>{{ w.size or '—' }}</dd></div>
+      <div><dt>{{ i18n.year[lang] }}</dt><dd>{{ w.year or '—' }}</dd></div>
+      <div><dt>{{ i18n.availability[lang] }}</dt><dd>{{ i18n.sold[lang] if w.sold else i18n.available[lang] }}</dd></div>
+    </dl>
+    {% set txt = w | text(lang) %}{% if txt %}<p class="text">{{ txt | nl2br | safe }}</p>{% endif %}
+    {% if not w.sold %}
+    <div class="buy">
+      <span class="price">{{ w.price | euro if w.price else i18n.priceOnRequest[lang] }}</span>
+      <a class="btn btn-dark" href="{{ home }}?work={{ (w | title(lang)) | urlencode }}#contact">{{ i18n.interested[lang] }}</a>
+      {% if w.vendora_url %}<a class="btn" href="{{ w.vendora_url }}" target="_blank" rel="noopener">Vendora ↗</a>{% endif %}
+    </div>
+    {% endif %}
+  </div>
+  <nav class="prevnext" aria-label="{{ i18n.prev[lang] }} / {{ i18n.next[lang] }}">
+    {% if prevW %}<a href="{{ prevW | workUrl(lang) }}">← {{ prevW | title(lang) }}</a>{% else %}<span></span>{% endif %}
+    {% if nextW %}<a href="{{ nextW | workUrl(lang) }}">{{ nextW | title(lang) }} →</a>{% endif %}
+  </nav>
+</main>

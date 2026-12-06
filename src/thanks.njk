@@ -1,0 +1,14 @@
+---
+layout: base.njk
+pagination:
+  data: langs
+  size: 1
+  alias: lang
+langs: ["el", "en"]
+permalink: "{{ '/efcharisto/' if lang == 'el' else '/en/thank-you/' }}"
+---
+<main class="thanks">
+  <h1>{{ i18n.thanksTitle[lang] }}</h1>
+  <p>{{ i18n.thanksText[lang] }}</p>
+  <a class="btn" href="{{ '/' if lang == 'el' else '/en/' }}">{{ i18n.backHome[lang] }}</a>
+</main>

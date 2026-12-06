@@ -1,0 +1,93 @@
+---
+layout: base.njk
+---
+<section class="hero">
+  <h1 class="name">{{ site.name }}</h1>
+  <p class="tagline">{{ i18n.tagline[lang] }}</p>
+</section>
+
+<div id="erga" class="filters" role="group" aria-label="{{ 'Κατηγορία' if lang == 'el' else 'Category' }}" data-filter-group="works">
+  {% for c in ['all', 'abstract', 'flowers', 'landscape'] %}
+  <button type="button" data-filter="{{ c }}" aria-pressed="{{ 'true' if c == 'all' else 'false' }}">{{ i18n[c][lang] }}</button>
+  {% endfor %}
+</div>
+
+<main class="feed">
+{% for w in works %}
+  <article class="work" data-cat="{{ w.category }}">
+    <a class="work-frame" href="{{ w | workUrl(lang) }}" aria-label="{{ w | title(lang) }}">
+      {% if w.image %}
+      <img src="{{ w.image }}" alt="{{ w | title(lang) }}" {% if w.width %}width="{{ w.width }}" height="{{ w.height }}"{% endif %} loading="{{ 'eager' if loop.index <= 2 else 'lazy' }}" decoding="async">
+      {% else %}
+      <span class="no-photo">{{ i18n.photoSoon[lang] }}</span>
+      {% endif %}
+    </a>
+    <div class="work-info">
+      <p class="kicker">{{ i18n[w.category][lang] }}{% if w.year %} · {{ w.year }}{% endif %}</p>
+      <h2 class="work-title">{{ w | title(lang) }}</h2>
+      {% set sub = w | subtitle(lang) %}{% if sub %}<p class="work-sub">{{ sub }}</p>{% endif %}
+      <p class="meta">{{ w | medium(lang) }}{% if w.size %} · {{ w.size }}{% endif %}</p>
+      <div class="buy">
+        {% if w.sold %}
+        <span class="sold">{{ i18n.sold[lang] }}</span>
+        {% else %}
+        <span class="price">{{ w.price | euro if w.price else i18n.priceOnRequest[lang] }}</span>
+        <a class="btn" href="#contact" data-work="{{ w | title(lang) }}">{{ i18n.interested[lang] }}</a>
+        {% endif %}
+      </div>
+    </div>
+  </article>
+{% endfor %}
+</main>
+
+<section id="handmade" class="handmade">
+  <div class="section-head">
+    <p class="kicker">{{ i18n.handmadeKicker[lang] }}</p>
+    <h2>{{ i18n.handmade[lang] }}</h2>
+    <p class="intro">{{ i18n.handmadeIntro[lang] }}</p>
+    <a class="btn btn-dark" href="{{ site.vendora }}" target="_blank" rel="noopener">{{ i18n.allOnVendora[lang] }} ↗</a>
+  </div>
+  <div class="filters" role="group" aria-label="{{ 'Είδος' if lang == 'el' else 'Type' }}" data-filter-group="handmade">
+    {% for g in ['all', 'books', 'cases', 'stones'] %}
+    <button type="button" data-filter="{{ g }}" aria-pressed="{{ 'true' if g == 'all' else 'false' }}">{{ i18n[g][lang] }}</button>
+    {% endfor %}
+  </div>
+  <div class="hm-grid">
+  {% for h in handmade %}
+    <a class="hm-card{% if h.sold %} is-sold{% endif %}" data-cat="{{ h.group }}" {% if not h.sold %}href="{{ h.vendora_url }}" target="_blank" rel="noopener"{% endif %}>
+      <span class="hm-cover">{% if h.image %}<img src="{{ h.image }}" alt="{{ h.title }}" loading="lazy">{% endif %}{% if h.sold %}<span class="tag">{{ i18n.sold[lang] }}</span>{% endif %}</span>
+      <span class="hm-title">{{ h.title }}</span>
+      <span class="hm-type">{{ h.type }}</span>
+      <span class="hm-price">{{ h.price | euro }}</span>
+      {% if not h.sold %}<span class="hm-cta">{{ i18n.seeOnVendora[lang] }}</span>{% endif %}
+    </a>
+  {% endfor %}
+  </div>
+</section>
+
+<section id="about" class="about">
+  <div class="about-photo"><span class="no-photo">{{ i18n.photoSoon[lang] }}</span></div>
+  <div class="about-text">
+    <h2>{{ i18n.aboutTitle[lang] }}</h2>
+    <p>{{ i18n.aboutText[lang] }}</p>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <h2>{{ i18n.contact[lang] }}</h2>
+  <p class="intro">{{ i18n.contactIntro[lang] }}</p>
+  <form name="contact" method="POST" action="{{ '/efcharisto/' if lang == 'el' else '/en/thank-you/' }}" data-netlify="true" netlify-honeypot="company" class="form">
+    <input type="hidden" name="form-name" value="contact">
+    <input type="hidden" name="lang" value="{{ lang }}">
+    <p class="hp"><label>Company <input name="company"></label></p>
+    <label>{{ i18n.yourName[lang] }}<input name="name" required autocomplete="name"></label>
+    <label>{{ i18n.yourEmail[lang] }}<input name="email" type="email" required autocomplete="email"></label>
+    <label>{{ i18n.aboutWork[lang] }}<input name="work" id="work-field"></label>
+    <label>{{ i18n.yourMessage[lang] }}<textarea name="message" rows="5" required></textarea></label>
+    <button class="btn btn-dark" type="submit">{{ i18n.send[lang] }}</button>
+  </form>
+  <p class="links">
+    {% if site.whatsapp %}<a href="https://wa.me/{{ site.whatsapp }}">WhatsApp</a>{% endif %}
+    <a href="{{ site.instagram }}">Instagram</a>
+  </p>
+</section>
