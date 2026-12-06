@@ -18,8 +18,10 @@ collections:
     create: true
     delete: true
     slug: "{{fields.title_en}}"
-    summary: "{{title_el}} {{title_en}} — {{year}}"
-    sortable_fields: ["year", "title_en", "price"]
+    summary: "{{title_el}} {{title_en}} — {{fields.year}}"
+    sortable_fields:
+      default: { field: year, direction: Descending }
+      fields: ["year", "title_en", "price"]
     view_filters:
       - { label: "Διαθέσιμα", field: sold, pattern: false }
       - { label: "Πουλημένα", field: sold, pattern: true }
