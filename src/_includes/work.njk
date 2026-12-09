@@ -10,7 +10,7 @@ layout: base.njk
   <a class="back" href="{{ home }}#erga">{{ i18n.backHome[lang] }}</a>
   <figure class="work-big">
     {% if w.image %}
-    <img src="{{ w.image }}" alt="{{ w | title(lang) }}" {% if w.width %}width="{{ w.width }}" height="{{ w.height }}"{% endif %}>
+    <img src="{{ w.image_sm or w.image }}"{% if w.image_sm %} srcset="{{ w.image_sm }} {{ w.image_sm_w }}w, {{ w.image }} {{ w.width or 1800 }}w" sizes="(max-width: 700px) 100vw, 1000px"{% endif %} alt="{{ w | title(lang) }}" {% if w.width %}width="{{ w.width }}" height="{{ w.height }}"{% endif %}>
     {% else %}<span class="no-photo">{{ i18n.photoSoon[lang] }}</span>{% endif %}
   </figure>
   <div class="work-info wide">

@@ -8,7 +8,7 @@
  "size": "21 x 30 cm",
  "price": null,
  "sold": true,
- "hidden": false,
+ "hidden": true,
  "text_en": "Without frame",
  "text_el": "Χωρίς κορνίζα",
  "image": "/images/works/sky-high-bright.jpg",

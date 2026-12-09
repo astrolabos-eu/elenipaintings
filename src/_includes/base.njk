@@ -4,6 +4,18 @@
 <script>if(/(invite|recovery|confirmation|email_change)_token=/.test(location.hash))location.replace("/admin/"+location.hash);</script>
 <meta charset="utf-8">
 {% if site.noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}
+<link rel="canonical" href="{{ site.url }}{{ page.url }}">
+<script>
+// Language: a first visit to the Greek home page from a non-Greek browser goes to /en/.
+// A click on EL / EN is remembered, so the visitor's own choice always wins.
+(function(){try{var k="lang";
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(".langs a");if(a)localStorage.setItem(k,a.getAttribute("lang"));});
+{% if page.url == "/" %}if(!localStorage.getItem(k)&&!/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)){
+var L=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""];
+if(L.some(function(l){return /^el\b/i.test(l);}))localStorage.setItem(k,"el");
+else{localStorage.setItem(k,"en");location.replace("/en/"+location.search+location.hash);}}{% endif %}
+}catch(e){}})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% if pageTitle %}{{ pageTitle }} — {% endif %}{{ site.name }}</title>
 <meta name="description" content="{{ i18n.tagline[lang] }}">
