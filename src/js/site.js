@@ -21,3 +21,12 @@ document.addEventListener("click", (e) => {
 });
 const params = new URLSearchParams(location.search);
 if (params.get("work")) setWork(params.get("work"));
+
+// Back-to-top button: appears after scrolling down a bit.
+const toTop = document.querySelector(".to-top");
+if (toTop) {
+  const show = () => { toTop.hidden = window.scrollY < 600; };
+  window.addEventListener("scroll", show, { passive: true });
+  show();
+  toTop.addEventListener("click", (e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+}

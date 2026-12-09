@@ -31,6 +31,7 @@ else{localStorage.setItem(k,"en");location.replace("/en/"+location.search+locati
 {% set home = '/' if lang == 'el' else '/en/' %}
 <header class="topbar">
   <nav class="nav" aria-label="{{ 'Κύριο μενού' if lang == 'el' else 'Main menu' }}">
+    <a href="{{ home }}">{{ 'Αρχική' if lang == 'el' else 'Home' }}</a>
     <a href="{{ home }}#erga">{{ i18n.works[lang] }}</a>
     <a href="{{ home }}#handmade">{{ i18n.handmade[lang] }}</a>
     <a href="{{ home }}#about">{{ i18n.about[lang] }}</a>
@@ -48,6 +49,7 @@ else{localStorage.setItem(k,"en");location.replace("/en/"+location.search+locati
   <a href="{{ site.vendora }}">Vendora</a>
   <span class="credit">{{ 'Ιστοσελίδα:' if lang == 'el' else 'Website:' }} <a href="{{ site.creditUrl }}">{{ site.credit }}</a></span>
 </footer>
+<a href="#" class="to-top" aria-label="{{ 'Επιστροφή στην κορυφή' if lang == 'el' else 'Back to top' }}" hidden>↑</a>
 <script src="/js/site.js" defer></script>
 </body>
 </html>
