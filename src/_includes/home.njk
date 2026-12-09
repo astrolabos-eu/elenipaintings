@@ -40,31 +40,6 @@ layout: base.njk
 {% endfor %}
 </main>
 
-<section id="handmade" class="handmade">
-  <div class="section-head">
-    <p class="kicker">{{ i18n.handmadeKicker[lang] }}</p>
-    <h2>{{ i18n.handmade[lang] }}</h2>
-    <p class="intro">{{ i18n.handmadeIntro[lang] }}</p>
-    <a class="btn btn-dark" href="{{ site.vendora }}" target="_blank" rel="noopener">{{ i18n.allOnVendora[lang] }} ↗</a>
-  </div>
-  <div class="filters" role="group" aria-label="{{ 'Είδος' if lang == 'el' else 'Type' }}" data-filter-group="handmade">
-    {% for g in ['all', 'books', 'cases', 'stones'] %}
-    <button type="button" data-filter="{{ g }}" aria-pressed="{{ 'true' if g == 'all' else 'false' }}">{{ i18n[g][lang] }}</button>
-    {% endfor %}
-  </div>
-  <div class="hm-grid">
-  {% for h in handmade %}
-    <a class="hm-card{% if h.sold %} is-sold{% endif %}" data-cat="{{ h.group }}" {% if not h.sold %}href="{{ h.vendora_url }}" target="_blank" rel="noopener"{% endif %}>
-      <span class="hm-cover">{% if h.image %}<img src="{{ h.image }}" alt="{{ h.title }}" loading="lazy">{% endif %}{% if h.sold %}<span class="tag">{{ i18n.sold[lang] }}</span>{% endif %}</span>
-      <span class="hm-title">{{ h.title }}</span>
-      <span class="hm-type">{{ h.type }}</span>
-      <span class="hm-price">{{ h.price | euro }}</span>
-      {% if not h.sold %}<span class="hm-cta">{{ i18n.seeOnVendora[lang] }}</span>{% endif %}
-    </a>
-  {% endfor %}
-  </div>
-</section>
-
 <section id="about" class="about">
   <div class="about-photo"><span class="no-photo">{{ i18n.photoSoon[lang] }}</span></div>
   <div class="about-text">
