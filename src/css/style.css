@@ -10,7 +10,7 @@
   --serif: "Noto Serif", Georgia, serif;
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+html { scroll-padding-top: 64px; }
 body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--serif); font-size: 17px; line-height: 1.7; }
 a { color: var(--ink); text-decoration: none; }
 a:hover { color: #000; }
@@ -40,8 +40,10 @@ img { max-width: 100%; height: auto; display: block; }
 /* one work per screen */
 .work { max-width: 1100px; margin: 0 auto; padding: 72px 24px 112px; display: grid; justify-items: center; gap: 34px; border-top: 1px solid #F0F0F0; }
 .work[hidden] { display: none; }
-.work-frame { display: block; }
+.work-frame { display: block; width: 100%; }
 .work-frame img, .work-big img { max-height: min(80vh, 820px); width: auto; margin: 0 auto; }
+/* reserve the space before a photo loads, so menu links land in the right place */
+.work-frame img[style], .work-big img[style] { width: min(100%, calc(min(80vh, 820px) * var(--r))); aspect-ratio: var(--ar); height: auto; }
 .no-photo { display: grid; place-items: center; width: min(80vw, 600px); aspect-ratio: 4 / 3; background: #F2F0EB; color: var(--soft); font: 400 13px var(--sans); letter-spacing: .1em; text-transform: uppercase; }
 .work-info { width: 100%; max-width: 620px; display: grid; justify-items: center; gap: 12px; text-align: center; }
 .work-info.wide { max-width: 680px; }
@@ -95,7 +97,7 @@ img { max-width: 100%; height: auto; display: block; }
 /* single work page */
 .work-page { max-width: 1100px; margin: 0 auto; padding: 32px 24px 96px; display: grid; justify-items: center; gap: 36px; }
 .back { justify-self: start; font: 400 13px var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-.work-big { margin: 0; }
+.work-big { margin: 0; width: 100%; }
 .facts { width: 100%; margin: 8px 0 0; padding: 18px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
   display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; font-family: var(--sans); }
 .facts dt { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--soft); }

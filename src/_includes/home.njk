@@ -17,7 +17,7 @@ layout: base.njk
   <article class="work" data-cat="{{ w.category }}">
     <a class="work-frame" href="{{ w | workUrl(lang) }}" aria-label="{{ w | title(lang) }}">
       {% if w.image %}
-      <img src="{{ w.image_sm or w.image }}"{% if w.image_sm %} srcset="{{ w.image_sm }} {{ w.image_sm_w }}w, {{ w.image }} {{ w.width or 1800 }}w" sizes="(max-width: 700px) 100vw, 900px"{% endif %} alt="{{ w | title(lang) }}" {% if w.width %}width="{{ w.width }}" height="{{ w.height }}"{% endif %} loading="{{ 'eager' if loop.index <= 2 else 'lazy' }}" decoding="async">
+      <img src="{{ w.image_sm or w.image }}"{% if w.image_sm %} srcset="{{ w.image_sm }} {{ w.image_sm_w }}w, {{ w.image }} {{ w.width or 1800 }}w" sizes="(max-width: 700px) 100vw, 900px"{% endif %} alt="{{ w | title(lang) }}" {% if w.width %}width="{{ w.width }}" height="{{ w.height }}" style="--ar: {{ w.width }} / {{ w.height }}; --r: {{ (w.width / w.height) | round(4) }}"{% endif %} loading="{{ 'eager' if loop.index <= 2 else 'lazy' }}" decoding="async">
       {% else %}
       <span class="no-photo">{{ i18n.photoSoon[lang] }}</span>
       {% endif %}
