@@ -8,7 +8,7 @@
  "size": "",
  "price": null,
  "sold": false,
- "hidden": false,
+ "hidden": true,
  "text_en": "",
  "text_el": "",
  "image": "/images/works/two-small-oil-paintings.jpg",

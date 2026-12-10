@@ -41,10 +41,11 @@ layout: base.njk
 </main>
 
 <section id="about" class="about">
-  <div class="about-photo"><span class="no-photo">{{ i18n.photoSoon[lang] }}</span></div>
+  <div class="about-photo"><img src="/images/eleni.jpg" alt="Eleni P. Papanastasiou" width="800" height="1000" loading="lazy"></div>
   <div class="about-text">
     <h2>{{ i18n.aboutTitle[lang] }}</h2>
-    <p>{{ i18n.aboutText[lang] }}</p>
+    {% for para in i18n.aboutText[lang] %}<p>{{ para }}</p>{% endfor %}
+    <p class="signature">Eleni P. Papanastasiou</p>
   </div>
 </section>
 
