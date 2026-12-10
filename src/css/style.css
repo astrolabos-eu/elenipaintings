@@ -127,11 +127,3 @@ img { max-width: 100%; height: auto; display: block; }
 
 .hm-page .handmade { border-top: 0; padding-top: 64px; }
 /* MOCKUP background variants */
-html.bg-pearl body { background: #F4F3F0 radial-gradient(ellipse at 15% 0%, rgba(255,255,255,.9), transparent 55%) fixed; }
-html.bg-pearl .topbar { background: rgba(244,243,240,.96); }
-html.bg-pearl .handmade { background: #EFEDE9; }
-html.bg-perlage body { background-color: #ECEBE8;
-  background-image: radial-gradient(circle at 50% 50%, rgba(255,255,255,.45) 0, rgba(255,255,255,.12) 38%, rgba(255,255,255,0) 50%), radial-gradient(circle at 50% 50%, rgba(255,255,255,.3) 0, rgba(0,0,0,.02) 45%, rgba(0,0,0,0) 50%);
-  background-size: 36px 36px, 36px 36px; background-position: 0 0, 18px 18px; background-attachment: fixed; }
-html.bg-perlage .topbar { background: rgba(236,235,232,.96); }
-html.bg-perlage .handmade { background: transparent; }
